@@ -1,0 +1,125 @@
+Delivered-To: name.surname@di.unimi.it
+Received: by 2002:a05:6359:7095:b0:1e9:846d:be7d with SMTP id ub21csp978283rwb;
+        Mon, 12 May 2025 01:17:27 -0700 (PDT)
+X-Received: by 2002:a05:620a:1a20:b0:7c7:73bf:ecb7 with SMTP id af79cd13be357-7cd017723femr1906712585a.10.1747037847347;
+        Mon, 12 May 2025 01:17:27 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1747037847; cv=none;
+        d=google.com; s=arc-20240605;
+        b=KRRrkSklrXq3Tr63pcmpAjUk2b4ounnUJjSW2ouR9uDHu2PO+6BWVPPb0U4vNmZgfb
+         Us4/045Z/DG8/LqzglT/vsUjsTJiLmiaSR+G63ZpZK+2IE/Hk48Rz47pIvpPkajE5EfB
+         VE9Psjqos2Uw2v3IdBI05dGl9VvK2kweXujbofV1oUYMoIVdWxxztDcjRbQdcxCD8CgA
+         +3j2dbv5J/I/7Oi/0i8AbcqZ1Sl3e1bSsKG998p5BvSSt0/YxHVK4lS0SGYyIL/xzxKD
+         OY6qr5oTY7nBP6FjE6GPSapCjCRmafGYLKGzXgkkZ9h3QljiHEn9BwGXviwyPxCTxTpP
+         u7lg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=Rbhos8akXYiBGD+2xZtFF9k5QKRXzON3gDPnw8KgMS8=;
+        fh=eFCBLiSWCON9eXqzTgilpZp+n6wP2vAYd/i3Dz9d6kA=;
+        b=Orpo1VRCywo3dxS6mRDjbTEcSNKAlMd5c1/+vitUcoxbD4oFZxyE9riTEBEyh1AjYh
+         EaOVqvD9hyzaLr5ooSRraUoS0ghUSIucoqCDnJ4w4Ru3XGzJ/aQkcQP1O3eYk0i02fz2
+         JCFB7wyVP7gl4YtO9JUocV17K56llOmdJj55ecwk8WxQjc5d/KzUzI8pfyujsR/0V5LL
+         hifmQvXQtKZfeNsUcnt+osaNluMo1HeTFqSE0Wm79qrawyBaq/+bqjQmNv6/o0HgXyHu
+         o8KjrVBlCIgF/gaemJoL2rSeekLE5a+MB8gFgbaRYZiO93PUCzSmGb2G9yEo1qFiHqUH
+         98HQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=QvMXT0Ca;
+       spf=pass (google.com: domain of n.al@studenti.unimi.it designates 209.85.220.41 as permitted sender) smtp.mailfrom=n.al@studenti.unimi.it;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <n.al@studenti.unimi.it>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id af79cd13be357-7cced5df63fsor998956885a.5.2025.05.12.01.17.27
+        for <name.surname@di.unimi.it>
+        (Google Transport Security);
+        Mon, 12 May 2025 01:17:27 -0700 (PDT)
+Received-SPF: pass (google.com: domain of n.al@studenti.unimi.it designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=QvMXT0Ca;
+       spf=pass (google.com: domain of n.al@studenti.unimi.it designates 209.85.220.41 as permitted sender) smtp.mailfrom=n.al@studenti.unimi.it;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1747037847; x=1747642647; dara=google.com;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=Rbhos8akXYiBGD+2xZtFF9k5QKRXzON3gDPnw8KgMS8=;
+        b=QvMXT0CafJxyJIPlEd2h7n2PC5t3br29GQFrRJ0c3h9ZG/RIEH84GvMzx03P7W9sr6
+         nmS/hnvkb0L9QT5DCx+8DWLLUYXR0iPsn9ffAK2szQcKay1Omyw8CsVbeiZyoFG9YBTO
+         y3hSFQQY6zWwxERaZ7rEibblpz0pmvQOXXrvsKrcpjEIP78NONXCS5IlWOxX0+gWmTgi
+         RcdNVqGON/BT6vBqUVU8JSnp6qs6zwVaKcDxMWXVLhUNtb65B2vpHs8y0MGbajmV7bIE
+         kEeG82644hCss8l0yC2d5XCgSedzI0nj39+B+vKHwXBvHI+CJPj3JlTXA1gMuFXEGWm/
+         dyNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1747037847; x=1747642647;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=Rbhos8akXYiBGD+2xZtFF9k5QKRXzON3gDPnw8KgMS8=;
+        b=UdWcOKGsW66KmftMDpEFq1jGEnr6yYmoCn5NTJeR35qwiW3CSADP8K4pg5aaeWmWvj
+         XnDNYlGrR6IF73OZX1rxy7HjG2mpxa/uWaepVeRbTF33pcBqzNpFa0UymzHNmgamz2gW
+         wAQuc+GvldKx1YoVMf1vGO7DLGskw/zJDPqT3A8hMnhD1TB9QNUbIkElmqXvpmeJE2vu
+         LWmlNFzWGQI4rTk2KRfljTdsT2Y8rXeezWtufxsa+E3QY894HRCZ1NKNbe782RzvRJ/5
+         NxCb3jI80r528qVk3p88F4TaEaWi0wkaHQTM7JuqJP04itplkBcRIyQduRmCfQkIkBZP
+         L0PQ==
+X-Gm-Message-State: AOJu0YzFG/S/SclzephPWIefeJhCAYxXfVa3PqJcaliY4YgRP7Vykd9Z
+	yMS0VkjPHAm3j3w3EaIIo5w1PBO/3/u80lc5w7QfgI58k3zzFwloZCVYqq5LwC1w+tOuTTT73x0
+	8cs5bU5MaVbJs8uwqnxcVb+cmfZX+dQLO
+X-Gm-Gg: ASbGnctSIp3UO28CmHTF12cIJg4HCXPAoiCjqVw/cjbFXbePlbjdZX/a+dGl3LBnLDA
+	2L/rcMPGOXo8/UmyglbXaFpyrvgfZA/h4slvNgcqiQ+oWCSfLMTYJolfKjOg5ZqEpQgAHwt5OcA
+	59x842jgaPAqnKUqz4JCOJH0Utj3QcTNXjog==
+X-Google-Smtp-Source: AGHT+IGHDbLQALUgLxLj0Zzw+GVAru5SpAluHZuMdwDdTXMpkKrNFlZrZpUKKchSkYI5+GjBAbPSWuOmyxGsw2w5Ajs=
+X-Received: by 2002:a05:6214:2347:b0:6f2:b9f4:3843 with SMTP id
+ 6a1803df08f44-6f54bb50cfdmr274935536d6.22.1747037846559; Mon, 12 May 2025
+ 01:17:26 -0700 (PDT)
+MIME-Version: 1.0
+References: <CAK_yMsYV-XpEcbuceHK6_MebQkNyO9ecOPYgmn1cCy6rqx=J4A@mail.gmail.com>
+ <CAK_yMsZ1G7m3AWy-_FZZHgJoOm-NzCee3r1O9b2HB6M6X+soFQ@mail.gmail.com>
+In-Reply-To: <CAK_yMsZ1G7m3AWy-_FZZHgJoOm-NzCee3r1O9b2HB6M6X+soFQ@mail.gmail.com>
+From: Nadia Al Kababji <n.al@studenti.unimi.it>
+Date: Mon, 12 May 2025 10:17:16 +0200
+X-Gm-Features: AX0GCFuHjH5O122ec51-0oGHff8q2-W9fGPNBSHW3zKHDjtQ8SvxWatfC-MveKs
+Message-ID: <CAK_yMsZxU48h8sEFQN9Y_Kh8+OgbGWdD0RCWw8xuS=3eYBN6Uw@mail.gmail.com>
+Subject: Re: simple email
+To: name.surname@di.unimi.it
+Content-Type: multipart/alternative; boundary="00000000000040df930634ebf263"
+
+--00000000000040df930634ebf263
+Content-Type: text/plain; charset="UTF-8"
+
+replying to a reply
+
+
+Il giorno sab 10 mag 2025 alle ore 17:12 Nadia Al Kababji <
+n.al@studenti.unimi.it> ha scritto:
+
+> a reply to an email
+>
+> Il giorno ven 2 mag 2025 alle ore 15:19 Nadia Al Kababji <
+> n.al@studenti.unimi.it> ha scritto:
+>
+>> text of a simple email
+>>
+>>
+
+--00000000000040df930634ebf263
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">replying to a reply<div><br></div></div><br><div class=3D"=
+gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Il=
+ giorno sab 10 mag 2025 alle ore 17:12 Nadia Al Kababji &lt;<a href=3D"mail=
+to:n.al@studenti.unimi.it">n.al@studenti.unimi.it</a>&gt; ha scritto:<b=
+r></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex=
+;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr">=
+a reply to an email</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" cl=
+ass=3D"gmail_attr">Il giorno ven 2 mag 2025 alle ore 15:19 Nadia Al Kababji=
+ &lt;<a href=3D"mailto:n.al@studenti.unimi.it" target=3D"_blank">nadiaalk=
+ababji@gmail.com</a>&gt; ha scritto:<br></div><blockquote class=3D"gmail_qu=
+ote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,20=
+4);padding-left:1ex"><div dir=3D"ltr">text of a simple email=C2=A0<div><br>=
+</div></div>
+</blockquote></div>
+</blockquote></div>
+
+--00000000000040df930634ebf263--

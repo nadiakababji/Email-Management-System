@@ -1,0 +1,94 @@
+Delivered-To: name.surname@di.unimi.it
+Received: by 2002:a05:6358:3c8d:b0:1dc:ac43:a48a with SMTP id h13csp850556rwe;
+        Fri, 2 May 2025 06:20:03 -0700 (PDT)
+X-Received: by 2002:a05:6214:b6d:b0:6f2:ba1f:8db9 with SMTP id 6a1803df08f44-6f5155ef73emr61602906d6.36.1746192002893;
+        Fri, 02 May 2025 06:20:02 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1746192002; cv=none;
+        d=google.com; s=arc-20240605;
+        b=iytpb4r6DKFyPcdxGSul38EfE9xwL0btTqovDfFaHlcvd5VvEY2cexHO94+jb67KjC
+         uCpQLwirCMWM/niZ8VIy9QkTzIujUGCKYCdOR5e+4dCdtjVo16xQeqs66rNSWR+zfq2e
+         06uE8Xnar5OtSw3W/OfJ2Jhk4G9r16L+reYc74MkHq5Ue3O86Gg/1Zokvbqp8hpH/Je9
+         DE0xryJU+S7FpLfurr7fkIvosa2mp7gC2A+aN+ZbJH6fyXSEYqFEKkQzdrpZo3ZGJzcl
+         ZuFc8p97+OVRVfdl7BzTAVeSBUtdqEAvPW/hOqblXgRW0Y2ocTz4bX9LDX8ZXPnQoyv5
+         /dFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=X1+UyKUF9vf+cS6bl75eIDsL54gtDZ9RHqwiUboc2s4=;
+        fh=eFCBLiSWCON9eXqzTgilpZp+n6wP2vAYd/i3Dz9d6kA=;
+        b=Cr1aJhYVpLHsXK/SMBQg377iYrSfg9qKjYeZYcjPI5uBv71rXRBtScgAzC5u4Njhlm
+         nkxKOQLvSDKR1vUqBE2DCgP6ULcy5Vl34RaR6kK/zd0S4yYTO2Ub2BBfwVUxa5VN2oh5
+         QB9RTmYWQSs6852XgRya7uXqY3Wl/L2GG6DDrDmaL6IK/cOwrQZwsdssgJd9+Urfg4YH
+         V5kpAlvj61yj5xRzMOtm8ovg2s7HWW+RAoFcGFcmdCJtdt8dCheiseptznq5puvatjU0
+         Gm7j7one1ijwMggy9+yU/AqgKScJkGbCYSeycJTCyhdKy4zsxwBlPhggp5HZCFtmEhq+
+         7keg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=JtrpfgHW;
+       spf=pass (google.com: domain of n.al@studenti.unimi.it designates 209.85.220.41 as permitted sender) smtp.mailfrom=n.al@studenti.unimi.it;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <n.al@studenti.unimi.it>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 6a1803df08f44-6f50f44bcf2sor26320506d6.8.2025.05.02.06.20.02
+        for <name.surname@di.unimi.it>
+        (Google Transport Security);
+        Fri, 02 May 2025 06:20:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of n.al@studenti.unimi.it designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=JtrpfgHW;
+       spf=pass (google.com: domain of n.al@studenti.unimi.it designates 209.85.220.41 as permitted sender) smtp.mailfrom=n.al@studenti.unimi.it;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1746192002; x=1746796802; dara=google.com;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=X1+UyKUF9vf+cS6bl75eIDsL54gtDZ9RHqwiUboc2s4=;
+        b=JtrpfgHWwnGYEzqe2oxbVfm8omuTwNgAJfJXqOzTgd77L6qOVlBtEp4tT2GMIvkYtj
+         Gn6egHXaclwkGdwrtLGSpA1FLkFHhnBENidItYV7QQBLKNrC7LB1CmBdi1q2aCBZyOtc
+         RMVh9rCSBaNXGvYK5UJqlvtWJu3L0hqpzKWxhS3ziTwn1/0OwbZfUqrt1FEYdZCgxSfa
+         9/7JIcQ+h1qMnmTFJAQOkfB2a9EFuqfefGNWQkX2cpueQGguhksomzbMVw2v4t1L6/fn
+         8y4hG4xU75N5VEEu4LwVedVhoHjZBwwbZu5USFslCqCtxPZFzVRlNoFEOk2QLNSPRioi
+         cg/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1746192002; x=1746796802;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=X1+UyKUF9vf+cS6bl75eIDsL54gtDZ9RHqwiUboc2s4=;
+        b=KKHE+cO0/YUv9T55a++Z1BrRVFA+PMy4t5DPEadMXXfwvjT1M0ssxzdMLdKkMlWvZE
+         A/p78uwESp7vQfh0caHl53w3F33TmE1LgzyxpN6CGxPse6m1c/7S9S6H5+mQlJN+KMxl
+         EqLHPQ9h3EoDkqRtD1NRRMNfjjN20jMaZ3jZML66zMsd3O0QJYLryvRJ0rMjkVrSTv9P
+         vCMkdzxwXumKUP0SCySUWFwjs5/PorsmufsJhQKNVPYhEZZBnCR3PUjzPVsa3f0bJpCf
+         VLp0HZIK3pyqbxC946dpi7+gELnErPBA6DVHG7K8vyof54O7bN5NRxiA6K3/CI3xfX6f
+         iCXQ==
+X-Gm-Message-State: AOJu0YwcACOiCYiCyNvw7UUlyhAJxy1KUcdr4YDPC67jRnsoPxnfQtV2
+	4rfG+8CkZz4D8egXcpv7APRPJFClLSXpYfBfP06rGPPe4ElsyI73wx9Hqjubm1P6cfQvVyMZ6De
+	RDWAnxt+RcerNJieJgB9/0u5SCDW+5UEl0gL/8Q==
+X-Gm-Gg: ASbGncvn3Mfgyv6NnAt7sbTAN0YFqY4qOouepF+Sc4PdI399TqntY3LPhbWTK9EQX2E
+	BxiVF6XTwAXO+Zz8bKN1zN4fFbFWoK7JhbHB9hUXrm6tLq0xFNASiU+7H2k+UgcWDUho0APsVNu
+	HFTA4cUV5J8OLKskIQprWcLw==
+X-Google-Smtp-Source: AGHT+IFA4qAUUQ+HN95O9nvoHPJ/g9LHV6Y6IfUK4GU19YmKzPAigvaeOdQ4UrevXMo47Wmm81W3aX6DM9gPQYMAOhE=
+X-Received: by 2002:ad4:5c49:0:b0:6e6:630c:71e8 with SMTP id
+ 6a1803df08f44-6f51525ae25mr56432936d6.7.1746192002154; Fri, 02 May 2025
+ 06:20:02 -0700 (PDT)
+MIME-Version: 1.0
+From: Nadia Al Kababji <n.al@studenti.unimi.it>
+Date: Fri, 2 May 2025 15:19:50 +0200
+X-Gm-Features: ATxdqUFb6v3qnldXR2mdDTjUCe1OTHCSyv040tzv7Db8YLqohvfIBNAwvRcdxeA
+Message-ID: <CAK_yMsYV-XpEcbuceHK6_MebQkNyO9ecOPYgmn1cCy6rqx=J4A@mail.gmail.com>
+Subject: simple email
+To: name.surname@di.unimi.it
+Content-Type: multipart/alternative; boundary="000000000000ff845706342701bd"
+
+--000000000000ff845706342701bd
+Content-Type: text/plain; charset="UTF-8"
+
+This is a simple email
+
+--000000000000ff845706342701bd
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">This is a simple email=C2=A0<div><br></div></div>
+
+--000000000000ff845706342701bd--

@@ -1,0 +1,9 @@
+{% block list_row %}
+<tr>
+    <td>{{ row.id }}</td>
+    <td>{{ row.name }}</td>
+    <td>{{ row.email }}</td>
+    <td>{{ row.custom_field }}</td>
+    <td>{{ super() }}</td> 
+</tr>
+{% endblock %}

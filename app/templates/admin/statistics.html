@@ -1,0 +1,87 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<div class="container" style="margin-top: 20px;">
+    <h2 class="text-primary">Activity Statistics</h2>
+
+    <!-- Emails Section -->
+    <div class="row">
+        <!-- Incoming Emails -->
+        <div class="col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h4 class="panel-title">Received Emails</h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            Weekly
+                            <span class="label label-primary pull-right">{{ email_stats[emailDirection.INCOMING][periods.WEEKLY] }}</span>
+                        </li>
+                        <li class="list-group-item">
+                            Monthly
+                            <span class="label label-primary pull-right">{{ email_stats[emailDirection.INCOMING][periods.MONTHLY] }}</span>
+                        </li>
+                        <li class="list-group-item">
+                            Yearly
+                            <span class="label label-primary pull-right">{{ email_stats[emailDirection.INCOMING][periods.YEARLY] }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outgoing Emails -->
+        <div class="col-md-6">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h4 class="panel-title">Sent Emails</h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            Weekly
+                            <span class="label label-success pull-right">{{ email_stats[emailDirection.OUTGOING][periods.WEEKLY] }}</span>
+                        </li>
+                        <li class="list-group-item">
+                            Monthly
+                            <span class="label label-success pull-right">{{ email_stats[emailDirection.OUTGOING][periods.MONTHLY] }}</span>
+                        </li>
+                        <li class="list-group-item">
+                            Yearly
+                            <span class="label label-success pull-right">{{ email_stats[emailDirection.OUTGOING][periods.YEARLY] }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Closed Threads Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">Closed Conversations</h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            Weekly
+                            <span class="label label-default pull-right">{{ closed_thread_stats[periods.WEEKLY] }}</span>
+                        </li>
+                        <li class="list-group-item">
+                            Monthly
+                            <span class="label label-default pull-right">{{ closed_thread_stats[periods.MONTHLY] }}</span>
+                        </li>
+                        <li class="list-group-item">
+                            Yearly
+                            <span class="label label-default pull-right">{{ closed_thread_stats[periods.YEARLY] }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

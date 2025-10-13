@@ -1,0 +1,135 @@
+{% extends 'admin/master.html' %}
+
+{% block head_css %}
+{{ super() }}
+<style>
+body {
+    background-color: #f8f9fa;
+}
+
+.navbar-student {
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.navbar-student .navbar-brand {
+    font-weight: bold;
+    color: #333;
+}
+
+.navbar-student .navbar-nav > li > a {
+    color: #555;
+    padding: 10px 15px;
+}
+
+.navbar-student .navbar-nav > li.active > a,
+.navbar-student .navbar-nav > li > a:hover {
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 4px;
+}
+
+.navbar-student .navbar-nav > li > a.text-danger {
+    color: #d9534f !important;
+}
+
+.content-section {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+.student-actions .btn {
+    margin-right: 5px;
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+
+    <!-- Student Navbar -->
+    <nav class="navbar navbar-default navbar-student">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Student: {{ student.name }} {{ student.surname }}</a>
+            </div>
+            <ul class="nav navbar-nav navbar-right">
+                <li class="{% if request.args.get('tab') == 'information' or not request.args.get('tab') %}active{% endif %}">
+                    <a href="{{ url_for('student_view.student_detail', student_id=student.id, tab='information') }}">Information</a>
+                </li>
+                <li class="{% if request.args.get('tab') == 'conversations' %}active{% endif %}">
+                    <a href="{{ url_for('student_view.student_detail', student_id=student.id, tab='conversations') }}">Conversations</a>
+                </li>
+                <li class="{% if request.args.get('tab') == 'delete' %}active{% endif %}">
+                    <a class="text-danger" href="{{ url_for('student_view.student_detail', student_id=student.id, tab='delete') }}">Delete Student</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    {% set tab = request.args.get('tab', 'information') %}
+
+    <!-- Information Section -->
+    {% if tab == 'information' %}
+    <div class="content-section">
+        <h4>Personal Info</h4>
+        <p><strong>Full Name:</strong> {{ student.name }} {{ student.surname }}</p>
+        <p><strong>Badge ID:</strong> {{ student.badge_number }}</p>
+        <p><strong>Email:</strong> {{ student.email_address }}</p>
+        <p><strong>Status:</strong> {{ 'Verified' if student.is_verified else 'Not Verified' }}</p>
+        <p>Number of emails sent: {{ email_counts }}</p>
+        <p>Number of conversations: {{ thread_counts }}</p>
+
+        <div class="student-actions">
+            {% if not student.is_verified %}
+                <form method="POST" action="{{ url_for('student_view.verify_student', student_id=student.id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-warning">Verify User</button>
+                </form>
+            {% else %}
+                <button class="btn btn-default" disabled>Already Verified</button>
+            {% endif %}
+            <a href="{{ url_for('student_view.edit_view', id=student.id) }}" class="btn btn-primary">Change Info</a>
+        </div>
+
+        <div style="margin-top:20px;">
+            {% set for_student= True %}
+            {% include 'admin/components/notes.html' %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Conversations Section -->
+    {% if tab == 'conversations' %}
+    <div class="content-section">
+        <h4>Archive of Conversations</h4>
+
+        <div id="accordion">
+            {% include 'admin/components/list_threads.html' %}
+        </div>
+
+        <a href="#" class="btn btn-primary" style="margin-top:15px;">Write New Email</a>
+    </div>
+    {% endif %}
+
+ 
+
+    <!-- Delete Section -->
+    {% if tab == 'delete' %}
+    <div class="content-section">
+        <h4 class="text-danger">Delete Student</h4>
+        <p>Deleting this student will permanently remove all information including notes and email conversations. This action cannot be undone.</p>
+        <form method="POST" action="{{ url_for('student_view.delete_student_info', student_id=student.id) }}" onsubmit="return confirm('Are you sure? This action cannot be undone.');">
+            <button type="submit" class="btn btn-danger">Delete Student</button>
+        </form>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

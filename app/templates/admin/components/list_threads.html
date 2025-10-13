@@ -1,0 +1,30 @@
+{% if conversations %}
+    {% for thread, last_email in conversations %}
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <strong>{{ last_email.subject }}</strong>
+                  <span class="label 
+                 {% if thread.status.value == "needs_response" %}label-warning
+                 {% elif thread.status.value == "waiting_for_student_response" %}label-info
+                 {% elif thread.status.value == "completed" %}label-secondary
+                 {% endif %}
+                 label-custom">
+                 {{ thread.status.value }}
+            </span>
+                <span class="text-muted pull-right">
+                    Last updated: {{ thread.updated_at.strftime('%Y-%m-%d %H:%M') }}
+                </span>
+            </div>
+            <div class="panel-body">
+                <a href="{{ url_for('thread_view.view_thread', thread_id=thread.id) }}" 
+                   class="btn btn-sm btn-primary">
+                    View Thread
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="text-center" style="padding: 20px; color: #777;">
+        No conversations to show.
+    </div>
+{% endif %}

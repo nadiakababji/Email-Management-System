@@ -1,0 +1,122 @@
+<style>
+.conversation-item-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.conversation-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    transition: background-color 0.2s;
+}
+
+.conversation-item:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+.conversation-header {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.conversation-meta {
+    float: right;
+    color: #999;
+    font-size: 12px;
+}
+
+.conversation-body {
+    color: #555151;
+    margin-top: 5px;
+}
+
+.label-custom {
+    margin-left: 5px;
+    font-size: 11px;
+}
+
+.badge {
+    background-color: #999;
+}
+
+
+.conversation-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.conversation-unread .conversation-item {
+  background-color: #a1c9ec; /* light highlight for unread */
+
+}
+
+.conversation-unread .conversation-header strong {
+  font-weight: bold;
+  color: #000;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #838f8d;
+    color: rgb(242, 242, 242);
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-right: 3px;
+}
+.conversation-header strong {
+    font-weight: 500; 
+    color: #000;
+}
+
+
+
+</style>
+
+<a href="{{ url_for('thread_view.view_thread', thread_id=thread.id) }}" 
+   class="conversation-link 
+          {% if not last_email.is_read and last_email.direction.value=="incoming" %}conversation-unread{% endif %}">
+
+    <div class="conversation-item">
+        <div class="conversation-header">
+            <img src="https://via.placeholder.com/32" class="img-circle" alt="">
+            <strong class="h4">{{ last_email.subject }}</strong>
+
+
+            
+            <span class="label 
+                 {% if thread.status.value == "needs_response" %}label-warning
+                 {% elif thread.status.value == "waiting_for_student_response" %}label-primary
+                 {% elif thread.status.value == "completed" %}label-success
+                 {% endif %}
+                 label-custom">
+                 {{ thread.status.value }}
+            </span>
+            <span>
+                {% for tag in thread.tags %}
+                    <span class="badge badge-pill">{{ tag.name }}</span>
+                {% endfor %}
+            </span>
+            
+            
+
+
+            <span class="conversation-meta">
+                {{ last_email.date }}
+                <span class="badge">{{ last_email.message_count }}</span>
+            </span>
+        </div>
+        <div class="conversation-body">
+            {{ last_email.body_text }}
+        </div>
+        <div>
+            
+
+                {% for tag in last_email.tags %}
+                    <span class="badge badge-pill">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+    </div>
+</a>

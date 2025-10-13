@@ -1,0 +1,11 @@
+From: test@example.com
+To: you@example.com
+Subject: HTML Only Email
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html>
+  <body>
+    <p>This is an <strong>HTML-only</strong> email.</p>
+  </body>
+</html>

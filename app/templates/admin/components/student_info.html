@@ -1,0 +1,49 @@
+{% set student = email.student or None %}
+
+<div class="student-info" style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+    <p>{{student}}</p>
+
+    {% if student %}
+
+        <p style="text-align: left;">Student Information</p>
+        
+        <p style="font-weight: bold; font-size: 20px;">
+            {{ student.name if student.name else 'N/A' }} 
+            {{ student.surname if student.surname else '' }}
+        </p>
+        
+        <p>Major: {{ student.major if student.major else 'N/A' }}</p>
+
+        <div class="text-left">
+            <p>Student ID: {{ student.badge_number if student.badge_number else 'N/A' }}</p>
+            <p>Email: {{ student.email_address if student.email_address else 'N/A' }}</p>
+            <p>Phone Number: {{ student.phone_number if student.phone_number else 'N/A' }}</p>
+            <p>Enrollment year: {{ student.enrollment_year if student.enrollment_year else 'N/A' }}</p>
+        </div>
+
+        <div>
+            <form action="" method="post">
+                <div class="form-group" style="text-align: left;">
+                    <label for="studentNotes">Quick Notes</label>
+                    <textarea class="form-control" id="studentNotes" rows="3">Add new note</textarea>
+                    <button type="submit" class="btn btn-primary mt-2">Save Note</button>
+
+
+
+                    {% for note in student_notes %}
+                    <textarea class="form-control" id="studentNotes" rows="3">{{ note.body }}</textarea>
+                    {% endfor %}
+
+                </div>
+            </form>
+        </div>
+
+        <div style="text-align: left; margin-top: 10px;">
+            <p>Communication History</p>
+            <p>Last Email: {{ last_email if last_email else 'N/A' }}</p>
+            <p>Total Emails: {{ total_emails if total_emails else '0' }}</p>
+            <p>Office Hours: {{ office_hours if office_hours else 'N/A' }}</p>
+        </div>
+    {% endif %}
+
+</div>

@@ -1,0 +1,10 @@
+Flask==3.1.2
+Flask_Admin==1.6.1
+flask_mail==0.10.0
+flask_sqlalchemy==3.1.1
+imap_tools==1.11.0
+loguru==0.7.3
+MarkupSafe==3.0.2
+pytest==8.4.1
+SQLAlchemy==2.0.43
+WTForms==3.2.1

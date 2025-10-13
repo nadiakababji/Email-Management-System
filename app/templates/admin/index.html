@@ -1,0 +1,83 @@
+{% extends 'admin/master.html' %}
+
+{% block head %}
+<style>
+body {
+    background-color: #f8f9fa;
+}
+
+.conversation-list {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+}
+
+.conversation-actions {
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+html, body {
+  overflow-x: hidden; 
+}
+
+.conversation-list {
+  word-wrap: break-word;  
+  overflow-x: auto;       
+}
+</style>
+{% endblock head %}
+
+
+{% block body %}
+<div class="container-fluid">
+
+  <h3 class="page-header">Your Conversations 
+    <small>Catch up on your latest emails</small>
+
+  </h3>
+
+  <div class="conversation-actions">
+   
+     <!-- Status Filter -->
+    <a href="{{ url_for('admin.index') }}"
+   class="btn {% if not current_status or current_status.value == 'all' %}btn-info{% else %}btn-default{% endif %}">
+   All
+</a>
+
+<a href="{{ url_for('admin.index', status='needs_response') }}"
+   class="btn {% if current_status and current_status.value == 'needs_response' %}btn-warning active{% else %}btn-warning{% endif %}">
+   Reply NOW
+</a>
+
+<a href="{{ url_for('admin.index', status='waiting_for_student_response') }}"
+   class="btn {% if current_status and current_status.value == 'waiting_for_student_response' %}btn-primary active{% else %}btn-primary{% endif %}">
+   Waiting for students
+</a>
+
+<a href="{{ url_for('admin.index', status='completed') }}"
+   class="btn {% if current_status and current_status.value == 'completed' %}btn-success active{% else %}btn-success{% endif %}">
+   Completed
+</a>
+
+  
+  </div>
+
+
+  <div class="conversation-list">
+    {% if conversations %}
+        {% for thread, last_email in conversations %}
+            {% include 'admin/components/homepage_conversation_list.html' %}
+        {% endfor %}
+    {% else %}
+        <div class="text-center" style="padding: 20px; color: #777;">
+            No conversations to show.
+        </div>
+    {% endif %}
+  </div>
+</div>
+
+
+
+{% endblock %}
